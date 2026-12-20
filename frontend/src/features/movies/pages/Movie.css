@@ -1,0 +1,283 @@
+.movies-page {
+    width: 100%;
+}
+
+
+/* Header */
+
+.movies-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.movies-header h1 {
+    margin: 0 0 6px;
+
+    font-size: 36px;
+    color: #111827;
+}
+
+.movies-header p {
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* Search */
+
+.movies-search {
+    width: 100%;
+    max-width: 320px;
+}
+
+.movies-search input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 11px 14px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #111827;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.movies-search input::placeholder {
+    color: #9ca3af;
+}
+
+.movies-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* Filters */
+
+.movies-filters {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.filter-button {
+    padding: 8px 18px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+
+    background: #ffffff;
+    color: #374151;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.filter-button:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.filter-button.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/* Sections: Now Showing / Coming Soon */
+
+.movies-section {
+    margin-bottom: 44px;
+}
+
+.movies-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.movies-section-head h2 {
+    margin: 0 0 4px;
+
+    font-size: 24px;
+    color: #111827;
+}
+
+.movies-section-head p {
+    margin: 0;
+
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.movies-section-count {
+    min-width: 34px;
+    padding: 4px 12px;
+
+    border-radius: 999px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* Movies Grid */
+
+.movies-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+
+    gap: 24px;
+}
+
+/* wrapper that holds a card + its release date */
+.movies-item {
+    min-width: 0;
+}
+
+.movies-release {
+    margin: 8px 2px 0;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* States (loading / error / empty) */
+
+.movies-state {
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    color: #6b7280;
+}
+
+.movies-state h2 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    color: #111827;
+}
+
+.movies-state p {
+    margin: 0;
+}
+
+.movies-error p {
+    color: #dc2626;
+}
+
+.movies-retry-button {
+    margin-top: 15px;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.movies-retry-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* Responsive */
+
+@media (max-width: 800px) {
+
+    .movies-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .movies-search {
+        max-width: 100%;
+    }
+
+    .movies-header h1 {
+        font-size: 30px;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 18px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .movies-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .movies-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .filter-button {
+        white-space: nowrap;
+    }
+
+    .movies-section-head h2 {
+        font-size: 20px;
+    }
+
+}

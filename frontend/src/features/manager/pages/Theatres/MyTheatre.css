@@ -1,0 +1,86 @@
+.mt-page { max-width: 980px; margin: 0 auto; padding: 32px 24px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c1f26; }
+.mt-state { padding: 64px 16px; text-align: center; color: #5a606c; }
+
+/* Hero */
+.mt-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 32px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #14171f 0%, #2a2f3d 100%); }
+.mt-eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #c9a45c; }
+.mt-hero h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; }
+.mt-hero-location { margin: 0; color: #b8bdc9; }
+
+.mt-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; border-radius: 999px; white-space: nowrap; }
+.mt-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.mt-badge.is-active { background: #e3f5ea; color: #17673a; }
+.mt-badge.is-inactive { background: #eceef2; color: #5a606c; }
+
+/* Stats */
+.mt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 20px 0; }
+.mt-stats:empty { display: none; }
+.mt-stat { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; background: #fff; border: 1px solid #e2e5ea; border-radius: 10px; }
+.mt-stat-value { font-size: 28px; font-weight: 700; }
+.mt-stat-label { font-size: 13px; color: #5a606c; }
+
+/* Panels */
+.mt-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px; }
+@media (max-width: 760px) { .mt-layout { grid-template-columns: 1fr; } .mt-hero { flex-direction: column; } }
+.mt-panel { padding: 24px; background: #fff; border: 1px solid #e2e5ea; border-radius: 12px; align-self: start; }
+.mt-panel h2 { margin: 0 0 18px; font-size: 17px; }
+.mt-details { display: flex; flex-direction: column; }
+.mt-detail { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid #eef0f3; }
+.mt-detail:last-child { border-bottom: none; }
+.mt-detail-label { color: #5a606c; font-size: 14px; }
+.mt-detail-value { font-weight: 600; text-align: right; }
+.mt-hint { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #4a505c; }
+
+/* Buttons */
+.mt-btn { width: 100%; padding: 11px 16px; font: inherit; font-weight: 600; border: 1px solid #c7ccd4; border-radius: 6px; background: #fff; color: #1c1f26; cursor: pointer; }
+.mt-modal-actions .mt-btn { width: auto; }
+.mt-btn:hover:not(:disabled) { background: #f0f2f5; }
+.mt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.mt-btn:focus-visible { outline: 3px solid #7aa7ff; outline-offset: 2px; }
+.mt-btn-primary { background: #1c1f26; color: #fff; border-color: #1c1f26; }
+.mt-btn-primary:hover:not(:disabled) { background: #343947; }
+.mt-btn-danger { color: #b3261e; border-color: #e0a8a4; }
+.mt-btn-danger:hover:not(:disabled) { background: #fdf0ef; }
+
+/* Error, modal, toast */
+.mt-error { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; padding: 12px 16px; background: #fdf0ef; border: 1px solid #e0a8a4; border-radius: 8px; color: #8c1d18; text-align: left; }
+.mt-error button { font: inherit; font-weight: 600; background: none; border: none; color: inherit; text-decoration: underline; cursor: pointer; }
+.mt-overlay { position: fixed; inset: 0; background: rgba(20, 22, 28, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.mt-modal { width: 100%; max-width: 420px; background: #fff; border-radius: 10px; padding: 26px; }
+.mt-modal h3 { margin: 0 0 10px; font-size: 20px; }
+.mt-modal p { margin: 0 0 22px; line-height: 1.55; color: #4a505c; }
+.mt-modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.mt-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1c1f26; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; z-index: 60; }
+
+/* Quick actions */
+.mt-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 0; }
+.mt-action { display: flex; flex-direction: column; gap: 6px; padding: 20px; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid #e2e5ea; border-radius: 12px; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+.mt-action:hover:not(:disabled) { border-color: #c9a45c; transform: translateY(-2px); }
+.mt-action:focus-visible { outline: 3px solid #7aa7ff; outline-offset: 2px; }
+.mt-action:disabled { opacity: 0.55; cursor: not-allowed; }
+.mt-action-title { font-size: 17px; font-weight: 700; }
+.mt-action-text { font-size: 14px; line-height: 1.5; color: #5a606c; flex: 1; }
+.mt-action-go { margin-top: 8px; font-size: 14px; font-weight: 600; color: #8a6a22; }
+.mt-note { margin: 10px 0 0; font-size: 14px; color: #5a606c; }
+.mt-maplink { display: inline-block; margin-top: 16px; font-weight: 600; color: #8a6a22; text-decoration: none; }
+.mt-maplink:hover { text-decoration: underline; }
+
+.mt-directions { width: auto; margin-top: 18px; }
+/* Append to MyTheatre.css */
+.mt-modal-wide { max-width: 560px; max-height: 90vh; overflow-y: auto; }
+.mt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 20px; }
+@media (max-width: 520px) { .mt-form { grid-template-columns: 1fr; } }
+.mt-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.mt-field-full { grid-column: 1 / -1; }
+.mt-field input { padding: 10px 12px; font: inherit; font-weight: 400; border: 1px solid #c7ccd4; border-radius: 6px; background: #fff; color: #1c1f26; }
+.mt-field input:focus-visible { outline: 3px solid #7aa7ff; outline-offset: 1px; }
+.mt-field input[aria-invalid="true"] { border-color: #d64545; }
+.mt-field input:disabled { background: #f0f2f5; }
+.mt-field-error { font-size: 13px; font-weight: 500; color: #b3261e; }
+.mt-server-error { margin: 0 0 16px; }
+.mt-edit-btn { width: auto; margin-top: 18px; margin-right: 10px; }
+
+/* Edit + directions buttons side by side */
+.mt-panel-actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.mt-panel-actions .mt-btn { width: auto; margin: 0; }
+.mt-directions { display: inline-flex; align-items: center; justify-content: center; padding: 11px 14px; font-size: 18px; }

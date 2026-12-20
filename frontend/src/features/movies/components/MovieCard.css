@@ -1,0 +1,425 @@
+
+/* =========================================
+   BOOKORA — PREMIUM CINEMA MOVIE CARD
+   ========================================= */
+
+.movie-card {
+    --card-bg: #111827;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --accent: #60a5fa;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+
+    background: linear-gradient(
+        160deg,
+        #182235 0%,
+        #111827 55%,
+        #0c1220 100%
+    );
+
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(96, 165, 250, 0.42);
+
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(59, 130, 246, 0.07);
+}
+
+
+/* =========================================
+   POSTER
+   ========================================= */
+
+.movie-card-image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    background: #1f2937;
+    isolation: isolate;
+}
+
+.movie-card-image-link::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(10, 15, 28, 0.42)
+    );
+
+    opacity: 0.65;
+    transition: opacity 0.3s ease;
+}
+
+.movie-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1),
+        filter 0.35s ease;
+}
+
+.movie-card:hover .movie-card-image {
+    transform: scale(1.065);
+    filter: saturate(1.08);
+}
+
+.movie-card:hover .movie-card-image-link::after {
+    opacity: 1;
+}
+
+
+/* Poster placeholder */
+
+.movie-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #94a3b8;
+    font-size: 48px;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(59, 130, 246, 0.17),
+            transparent 55%
+        ),
+        linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+
+/* =========================================
+   CARD CONTENT
+   ========================================= */
+
+.movie-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content:space-between;
+
+    align-items: stretch;
+    padding: 17px;
+    min-width: 0;
+}
+
+.movie-card-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.movie-card-title-row h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.35px;
+
+    overflow-wrap: anywhere;
+}
+
+.movie-card-title-row h2 a {
+    color: var(--text-primary);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.movie-card-title-row h2 a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   CERTIFICATE BADGE
+   ========================================= */
+
+.movie-certificate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    max-width: 75px;
+    padding: 4px 7px;
+
+    color: #d1d5db;
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.45px;
+}
+
+
+/* =========================================
+   RATING
+   ========================================= */
+
+.movie-card-rating {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 5px;
+
+    margin-top: 12px;
+    padding: 5px 9px;
+
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.1);
+
+    border: 1px solid rgba(245, 158, 11, 0.15);
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   MOVIE METADATA
+   ========================================= */
+
+.movie-card-meta,
+.movie-card-genre {
+    margin: 10px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.movie-card-meta {
+    overflow-wrap: anywhere;
+}
+
+.movie-card-genre {
+    min-height: 19px;
+    margin-top: 5px;
+
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 500;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* -webkit-line-clamp: 2; */
+    overflow: hidden;
+}
+
+
+/* =========================================
+   VIEW DETAILS BUTTON
+   ========================================= */
+
+.movie-card-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 42px;
+    margin-top: auto;
+    padding: 11px 14px;
+    margin-top: 17px;
+
+    overflow: hidden;
+
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #3b82f6,
+        #2563eb
+    );
+
+    border: 1px solid rgba(147, 197, 253, 0.24);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.movie-card-button::after {
+    content: "→";
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1;
+
+    transition: transform 0.25s ease;
+}
+
+.movie-card-button:hover {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #60a5fa,
+        #3b82f6
+    );
+
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.movie-card-button:hover::after {
+    transform: translateX(3px);
+}
+
+.movie-card-button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.movie-card a:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.movie-card-image-link:focus-visible,
+.movie-card-title-row h2 a:focus-visible {
+    outline-offset: -4px;
+    border-radius: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+    .movie-card {
+        border-radius: 13px;
+    }
+
+    .movie-card-content {
+        padding: 13px;
+    }
+
+    .movie-card-title-row h2 {
+        font-size: 15px;
+    }
+
+    .movie-card-rating {
+        margin-top: 9px;
+    }
+
+    .movie-card-button {
+        min-height: 40px;
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .movie-card-content {
+        padding: 11px;
+    }
+
+    .movie-card-title-row {
+        gap: 6px;
+    }
+
+    .movie-card-title-row h2 {
+        font-size: 14px;
+    }
+
+    .movie-certificate {
+        padding: 3px 5px;
+        font-size: 9px;
+    }
+
+    .movie-card-meta,
+    .movie-card-genre {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .movie-card,
+    .movie-card-image,
+    .movie-card-image-link::after,
+    .movie-card-title-row h2 a,
+    .movie-card-button,
+    .movie-card-button::after {
+        transition: none;
+    }
+
+    .movie-card:hover {
+        transform: none;
+    }
+
+    .movie-card:hover .movie-card-image {
+        transform: none;
+    }
+}

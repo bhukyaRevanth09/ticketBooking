@@ -1,0 +1,446 @@
+/* ================================================================== */
+/*  Public theatre pages (list + details), scoped under .th            */
+/* ================================================================== */
+.th {
+    /* same warm ink + gold palette as TheatreCard.css */
+    --ink: #1c1714;
+    --ink-soft: #4a413b;
+    --paper: #f6f3ee;
+    --card: #ffffff;
+    --line: #e9e2d8;
+    --muted: #8a7e74;
+    --velvet: #1c1714;        /* primary buttons / selected day */
+    --velvet-dark: #7b5a25;   /* hover (gold deep) */
+    --brass: #9a7131;         /* gold accent */
+    --bad: #b3261e;
+
+    min-height: 100%;
+    padding-bottom: 64px;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.th *,
+.th *::before,
+.th *::after {
+    box-sizing: border-box;
+}
+
+.th h1,
+.th h2,
+.th h3 {
+    margin: 0;
+}
+
+.th a {
+    color: inherit;
+}
+
+.th-wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+}
+
+.th-main {
+    padding-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* ---------- hero ---------- */
+.th-hero {
+    padding: 44px 0 36px;
+    color: #fff;
+    background: var(--ink);
+}
+
+.th-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.th-hero p {
+    margin: 8px 0 0;
+    max-width: 52ch;
+    color: #b9aea3;
+    font-size: 1rem;
+}
+
+.th-hero--detail {
+    padding-bottom: 32px;
+}
+
+.th-hero__address {
+    max-width: 70ch;
+}
+
+.th-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.th-chip {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+}
+.th-chip:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.th-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #c9a560;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.th-back {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+}
+.th-back a {
+    color: #b9aea3;
+    text-decoration: none;
+}
+.th-back a:hover {
+    color: #fff;
+}
+.th-back--center {
+    text-align: center;
+}
+.th-back--center a {
+    color: var(--velvet);
+}
+
+.th-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.th-input {
+    min-width: 0;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+.th-input--search {
+    flex: 1 1 300px;
+}
+.th-input:focus-visible {
+    outline: 3px solid rgba(154, 113, 49, 0.7);
+    outline-offset: 1px;
+}
+
+/* ---------- buttons ---------- */
+.th-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+.th-btn--primary {
+    color: #fff;
+    background: var(--velvet);
+}
+.th-btn--primary:hover {
+    background: var(--velvet-dark);
+}
+.th-btn--ghost {
+    color: var(--ink);
+    background: transparent;
+    border-color: var(--line);
+}
+.th-btn--ghost:hover {
+    border-color: var(--ink);
+}
+.th a:focus-visible,
+.th button:focus-visible {
+    outline: 3px solid rgba(154, 113, 49, 0.7);
+    outline-offset: 2px;
+}
+
+/* ---------- list ---------- */
+.th-count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.th-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- shared states ---------- */
+.th-state {
+    padding: 56px 24px;
+    text-align: center;
+    background: var(--card);
+    border: 1px dashed #d9cfc1;
+    border-radius: 14px;
+}
+.th-state h3 {
+    font-size: 1.3rem;
+}
+.th-state p {
+    max-width: 46ch;
+    margin: 8px auto 20px;
+    color: var(--muted);
+}
+.th-state .th-btn {
+    margin-top: 4px;
+}
+
+.th-skeleton {
+    height: 168px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #ece6dc 25%, #f6f2ea 50%, #ece6dc 75%);
+    background-size: 200% 100%;
+    animation: th-shimmer 1.3s linear infinite;
+}
+.th-skeleton--tall {
+    height: 220px;
+    margin-bottom: 20px;
+}
+@keyframes th-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* ---------- details: section titles + day tabs ---------- */
+.th-section {
+    margin-bottom: 18px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.th-days {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 6px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+}
+
+.th-day {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 72px;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+}
+.th-day small {
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+.th-day strong {
+        font-size: 1.5rem;
+    line-height: 1.1;
+}
+.th-day:hover {
+    border-color: var(--ink);
+}
+.th-day--on,
+.th-day--on:hover {
+    color: #fff;
+    background: var(--velvet);
+    border-color: var(--velvet);
+}
+.th-day--on small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- details: movies and show times ---------- */
+.th-movies {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.th-movie {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.th-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: #ebe5db;
+    border-radius: 8px;
+}
+.th-poster--empty {
+    display: grid;
+    place-items: center;
+        font-size: 2rem;
+    font-weight: 700;
+    color: var(--velvet);
+    background: linear-gradient(160deg, #f1ebe1, #e6dccd);
+}
+
+.th-movie__body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+.th-movie__body h3 a {
+    text-decoration: none;
+}
+.th-movie__body h3 a:hover {
+    color: var(--velvet);
+}
+.th-movie__meta {
+    margin: 4px 0 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.th-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.th-time {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #e0d8cc;
+    border-radius: 10px;
+    transition: border-color 0.15s, background 0.15s;
+}
+.th-time b {
+    font-size: 0.98rem;
+    font-variant-numeric: tabular-nums;
+}
+.th-time small {
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+a.th-time:hover {
+    border-color: var(--velvet);
+    background: #f4efe7;
+}
+.th-time--past {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------- details: screens ---------- */
+.th-screens {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+.th-screen {
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brass);
+    border-radius: 12px;
+}
+.th-screen h3 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+.th-screen dl {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+}
+.th-screen dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+.th-screen dt {
+    color: var(--muted);
+}
+.th-screen dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+    .th-hero {
+        padding: 32px 0 26px;
+    }
+    .th-grid {
+        grid-template-columns: 1fr;
+    }
+    .th-movie {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+    }
+    .th-time {
+        padding: 8px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .th *,
+    .th *::before,
+    .th *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

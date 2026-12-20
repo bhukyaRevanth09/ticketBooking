@@ -1,0 +1,130 @@
+
+.error-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f8fafc;
+}
+
+.error-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 35px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+}
+
+.error-icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    border-radius: 22px;
+    font-size: 34px;
+}
+
+.network-icon {
+    background: #eff6ff;
+}
+
+.unauthorized-icon {
+    background: #fff1f2;
+}
+
+.notfound-icon {
+    background: #f1f5f9;
+}
+
+.error-code {
+    margin-bottom: 12px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.error-card h1 {
+    margin: 0 0 14px;
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.error-description {
+    max-width: 360px;
+    margin: 0 auto 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.error-primary-btn,
+.error-secondary-btn {
+    min-height: 44px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.error-primary-btn {
+    border: none;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.error-primary-btn:hover {
+    background: #334155;
+}
+
+.error-primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-secondary-btn {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.error-secondary-btn:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 480px) {
+    .error-card {
+        padding: 35px 20px;
+    }
+
+    .error-card h1 {
+        font-size: 25px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .error-actions > * {
+        width: 100%;
+    }
+}

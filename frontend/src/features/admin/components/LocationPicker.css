@@ -1,0 +1,355 @@
+/* =====================================================
+   LOCATION PICKER POPUP + MAP
+   Self-contained. Imported by LocationPickerModal.jsx.
+   All classes use the "lpm-" prefix.
+   ===================================================== */
+
+/* ---------- overlay + dialog ---------- */
+
+.lpm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(31, 24, 20, 0.5);
+
+    backdrop-filter: blur(4px);
+
+    animation: lpm-fade-in 0.18s ease;
+}
+
+.lpm-dialog {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 760px;
+    max-height: calc(100vh - 40px);
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 30px 70px rgba(31, 24, 20, 0.35),
+        0 4px 14px rgba(31, 24, 20, 0.12);
+
+    animation: lpm-pop-in 0.22s ease;
+}
+
+/* ---------- header ---------- */
+
+.lpm-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 22px 26px 18px;
+
+    border-bottom: 1px solid #eee8e3;
+}
+
+.lpm-title {
+    margin: 0;
+
+    color: #29231f;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.lpm-subtitle {
+    margin: 5px 0 0;
+
+    color: #817871;
+
+    font-size: 12px;
+}
+
+.lpm-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    border: 1px solid #e7dfd9;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #6b625b;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.lpm-close:hover {
+    background: #faf7f5;
+    color: #29231f;
+}
+
+/* ---------- body ---------- */
+
+.lpm-body {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 18px 26px 20px;
+
+    overflow-y: auto;
+}
+
+.lpm-alert {
+    padding: 11px 14px;
+
+    border: 1px solid #efd4d4;
+    border-left: 3px solid #b24a4a;
+    border-radius: 9px;
+
+    background: #fbefef;
+    color: #8a4a4a;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lpm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.lpm-coords {
+    padding: 10px 14px;
+
+    border: 1px solid #eee7e1;
+    border-radius: 9px;
+
+    background: #faf7f5;
+    color: #4d443e;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- footer ---------- */
+
+.lpm-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 16px 26px;
+
+    border-top: 1px solid #eee8e3;
+
+    background: #faf7f5;
+}
+
+/* ---------- buttons ---------- */
+
+.lpm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 0 18px;
+
+    border: 1px solid #dcd3cc;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #5e554e;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.lpm-btn:hover:not(:disabled) {
+    border-color: #c9bdb4;
+    background: #faf7f5;
+}
+
+.lpm-btn:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+.lpm-btn-primary {
+    border-color: #763f4a;
+
+    background: #763f4a;
+    color: #ffffff;
+
+    box-shadow: 0 2px 6px rgba(118, 63, 74, 0.22);
+}
+
+.lpm-btn-primary:hover:not(:disabled) {
+    border-color: #653640;
+
+    background: #653640;
+
+    box-shadow: 0 4px 12px rgba(118, 63, 74, 0.28);
+}
+
+/* ---------- map ---------- */
+
+.lpm-map {
+    width: 100%;
+    height: 320px;
+
+    border: 1px solid #e2d9d2;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    background: #f4f1ee;
+
+    font-family: inherit;
+
+    /* keeps the map's own layers inside the dialog */
+    z-index: 0;
+}
+
+/* zoom buttons */
+.lpm-map .leaflet-bar {
+    overflow: hidden;
+
+    border: none;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 14px rgba(47, 35, 27, 0.16);
+}
+
+.lpm-map .leaflet-bar a {
+    width: 34px;
+    height: 34px;
+
+    border-bottom: 1px solid #eee8e3;
+
+    background: #ffffff;
+    color: #5e554e;
+
+    line-height: 34px;
+}
+
+.lpm-map .leaflet-bar a:last-child {
+    border-bottom: none;
+}
+
+.lpm-map .leaflet-bar a:hover {
+    background: #faf7f5;
+    color: #763f4a;
+}
+
+/* attribution */
+.lpm-map .leaflet-control-attribution {
+    padding: 2px 8px;
+
+    border-top-left-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #8a817a;
+
+    font-size: 10px;
+}
+
+.lpm-map .leaflet-control-attribution a {
+    color: #763f4a;
+}
+
+/* drag cursor for the pin */
+.lpm-map .leaflet-marker-draggable {
+    cursor: grab;
+}
+
+.lpm-map .leaflet-dragging .leaflet-marker-draggable {
+    cursor: grabbing;
+}
+
+/* ---------- animations ---------- */
+
+@keyframes lpm-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes lpm-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 700px) {
+    .lpm-overlay {
+        padding: 10px;
+    }
+
+    .lpm-header,
+    .lpm-body,
+    .lpm-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .lpm-toolbar {
+        flex-direction: column;
+    }
+
+    .lpm-toolbar .lpm-btn {
+        width: 100%;
+    }
+
+    .lpm-footer {
+        flex-direction: column-reverse;
+    }
+
+    .lpm-footer .lpm-btn {
+        width: 100%;
+    }
+}

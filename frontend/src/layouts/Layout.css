@@ -1,0 +1,890 @@
+/* =========================================================
+   LAYOUT.CSS: one stylesheet for every layout
+   MainLayout · UserLayout · AuthLayout · AdminLayout · ManagerLayout · StaffLayout
+
+   No JSX changes needed: it styles the class names you already use.
+   Tip: switch sidebar <Link> to <NavLink> and the current page gets
+   highlighted automatically (NavLink adds the class "active").
+   ========================================================= */
+
+
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    --gold: #9a7131;
+    --gold-light: #c9a057;
+    --gold-deep: #7b5a25;
+    --gold-soft: #f7f0e3;
+    --gold-ring: rgba(154, 113, 49, 0.18);
+
+    --ink: #231d19;
+    --text: #4a413b;
+    --muted: #80746b;
+    --line: #e7dfd6;
+    --wash: #f6f3ee;
+    --surface: #ffffff;
+
+    --charcoal: #1c1714;
+    --charcoal-2: #261f1b;
+
+    --sidebar-w: 260px;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background: var(--wash);
+    color: var(--ink);
+
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   MAIN / PUBLIC LAYOUT
+   ========================================================= */
+
+.main-layout {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.86);
+    border-bottom: 1px solid var(--line);
+
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+}
+
+.main-header nav {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.main-header h2 {
+    margin: 0;
+
+    color: var(--gold-deep);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.main-header nav a {
+    transition: color 0.18s var(--ease);
+}
+
+.main-header nav a:hover {
+    color: var(--gold);
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 36px 28px;
+
+    flex: 1;
+}
+
+.main-footer {
+    position: relative;
+
+    padding: 28px 24px;
+
+    background: linear-gradient(180deg, var(--charcoal-2) 0%, var(--charcoal) 100%);
+    color: #ffffff;
+
+    text-align: center;
+}
+
+.main-footer::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold-deep));
+}
+
+.main-footer p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13.5px;
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   USER ACCOUNT LAYOUT (My Bookings · Profile)
+   Navbar on top, account sidebar + content, shared footer
+   (the footer uses the .main-footer styles above)
+   ========================================================= */
+
+.user-layout {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--wash);
+}
+
+.user-body {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 36px 28px;
+
+    flex: 1;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+
+/* ---------- Account sidebar ---------- */
+
+.user-sidebar {
+    position: sticky;
+    top: 94px; /* 70px sticky navbar + 24px gap */
+
+    width: 240px;
+    flex-shrink: 0;
+    padding: 18px 14px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.user-sidebar-title {
+    margin: 0 10px 14px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.user-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-side-link {
+    position: relative;
+
+    padding: 11px 14px;
+
+    border-radius: 10px;
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 550;
+
+    transition: background 0.18s var(--ease), color 0.18s var(--ease),
+        padding-left 0.18s var(--ease);
+}
+
+.user-side-link:hover {
+    background: var(--wash);
+    color: var(--gold-deep);
+    padding-left: 18px;
+}
+
+/* current page (NavLink adds "active") */
+.user-side-link.active {
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    font-weight: 700;
+    padding-left: 18px;
+}
+
+.user-side-link.active::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+
+    border-radius: 0 3px 3px 0;
+    background: var(--gold);
+}
+
+
+/* ---------- Content ---------- */
+
+.user-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+
+/* =========================================================
+   AUTH LAYOUT
+   ========================================================= */
+
+.auth-layout {
+    position: relative;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 16px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(900px 480px at 50% -10%, rgba(154, 113, 49, 0.22), transparent 70%),
+        linear-gradient(180deg, var(--charcoal-2) 0%, var(--charcoal) 100%);
+}
+
+/* faint grid texture */
+.auth-layout::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    pointer-events: none;
+}
+
+.auth-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 480px;
+
+    padding: 36px 36px 32px;
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 22px;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 30px 70px rgba(0, 0, 0, 0.45);
+
+    animation: auth-rise 0.5s var(--ease) both;
+}
+
+/* gold accent strip */
+.auth-container::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold-deep));
+}
+
+@keyframes auth-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.auth-header {
+    text-align: center;
+    margin: 22px 0 26px;
+}
+
+.auth-header h1 {
+    margin: 0 0 8px;
+
+    color: var(--ink);
+    font-size: 27px;
+    font-weight: 780;
+    letter-spacing: -0.7px;
+}
+
+.auth-header p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-content {
+    width: 100%;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 8px 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease),
+        border-color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.back-button:hover {
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    border-color: var(--gold);
+}
+
+.back-button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================================================
+   DASHBOARD LAYOUTS (admin · manager · staff)
+   One shared design. Each role only changes a few tokens.
+   ========================================================= */
+
+.admin-layout,
+.manager-layout,
+.staff-layout {
+    --side-top: #29221d;
+    --side-bottom: #1a1512;
+    --side-glow: rgba(154, 113, 49, 0.28);
+    --side-text: rgba(255, 255, 255, 0.64);
+    --accent: var(--gold-light);
+
+    min-height: 100vh;
+
+    display: flex;
+
+    background: var(--wash);
+}
+
+/* role tints */
+.manager-layout {
+    --side-top: #2c2118;
+    --side-bottom: #1b130e;
+    --side-glow: rgba(201, 160, 87, 0.3);
+}
+
+.staff-layout {
+    --side-top: #27303d;
+    --side-bottom: #161c25;
+    --side-glow: rgba(201, 160, 87, 0.2);
+}
+
+
+/* ---------- Sidebar ---------- */
+
+.admin-sidebar,
+.manager-sidebar,
+.staff-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    padding: 26px 16px 20px;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(420px 260px at 0% 0%, var(--side-glow), transparent 70%),
+        linear-gradient(180deg, var(--side-top) 0%, var(--side-bottom) 100%);
+    color: #ffffff;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-sidebar h2,
+.manager-sidebar h2,
+.staff-sidebar h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0 8px 30px;
+
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+}
+
+/* gold logo mark in front of the title */
+.admin-sidebar h2::before,
+.manager-sidebar h2::before,
+.staff-sidebar h2::before {
+    content: "";
+
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(145deg, var(--gold-light), var(--gold-deep));
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.admin-sidebar nav,
+.manager-sidebar nav,
+.staff-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-sidebar nav a,
+.manager-sidebar nav a,
+.staff-sidebar nav a {
+    position: relative;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    color: var(--side-text);
+    font-size: 14px;
+    font-weight: 550;
+
+    transition: background 0.18s var(--ease), color 0.18s var(--ease),
+        padding-left 0.18s var(--ease);
+}
+
+.admin-sidebar nav a:hover,
+.manager-sidebar nav a:hover,
+.staff-sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    padding-left: 18px;
+}
+
+/* current page (works when you use <NavLink>) */
+.admin-sidebar nav a.active,
+.manager-sidebar nav a.active,
+.staff-sidebar nav a.active {
+    background: linear-gradient(90deg, rgba(201, 160, 87, 0.24), rgba(201, 160, 87, 0.04));
+    color: #ffffff;
+    font-weight: 650;
+    padding-left: 18px;
+}
+
+.admin-sidebar nav a.active::before,
+.manager-sidebar nav a.active::before,
+.staff-sidebar nav a.active::before {
+    content: "";
+
+    position: absolute;
+    left: -16px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+
+    border-radius: 0 4px 4px 0;
+    background: var(--accent);
+}
+
+
+/* ---------- Main area ---------- */
+
+.admin-main,
+.manager-main,
+.staff-main {
+    width: calc(100% - var(--sidebar-w));
+    min-height: 100vh;
+    min-width: 0;
+    margin-left: var(--sidebar-w);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------- Header ---------- */
+
+.admin-header,
+.manager-header,
+.staff-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+
+    width: 100%;
+    height: 68px;
+    padding: 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    background: rgba(255, 255, 255, 0.86);
+    border-bottom: 1px solid var(--line);
+
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+}
+
+.admin-header h3,
+.manager-header h3,
+.staff-header h3 {
+    margin: 0;
+
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.admin-user,
+.manager-user,
+.staff-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* first span = email */
+.admin-user span:first-child,
+.manager-user span:first-child,
+.staff-user span:first-child {
+    max-width: 260px;
+    overflow: hidden;
+
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* last span = role badge */
+.admin-user span:last-child,
+.manager-user span:last-child,
+.staff-user span:last-child {
+    padding: 6px 12px;
+
+    border: 1px solid rgba(154, 113, 49, 0.22);
+    border-radius: 999px;
+
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    white-space: nowrap;
+}
+
+
+.admin-panel {
+    display: flex;
+    align-items: center;
+    margin-left: 12px;
+}
+
+.admin-panel a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.admin-panel a:hover {
+    background: #1f2937;
+    border-color: #64748b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.admin-panel a:active {
+    transform: translateY(0);
+}
+
+
+
+/* ---------- Content ---------- */
+
+.admin-content,
+.manager-content,
+.staff-content {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 12px 24px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    :root { --sidebar-w: 230px; }
+
+    .admin-header,
+    .manager-header,
+    .staff-header {
+        padding: 0 22px;
+    }
+}
+
+/* Tablet / mobile: the sidebars become scrollable top bars */
+@media (max-width: 860px) {
+
+    /* ----- user layout ----- */
+    .user-body {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px 20px;
+    }
+
+    .user-sidebar {
+        position: static;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .user-sidebar-title {
+        display: none;
+    }
+
+    .user-sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .user-side-link {
+        white-space: nowrap;
+    }
+
+    .user-side-link:hover,
+    .user-side-link.active {
+        padding-left: 14px;
+    }
+
+    .user-side-link.active::before {
+        display: none;
+    }
+
+    /* ----- dashboard layouts ----- */
+    .admin-layout,
+    .manager-layout,
+    .staff-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar,
+    .manager-sidebar,
+    .staff-sidebar {
+        position: sticky;
+        top: 0;
+        bottom: auto;
+
+        width: 100%;
+        min-height: 0;
+        padding: 10px 14px;
+        overflow: auto hidden;
+
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-sidebar h2,
+    .manager-sidebar h2,
+    .staff-sidebar h2 {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .admin-sidebar h2::before,
+    .manager-sidebar h2::before,
+    .staff-sidebar h2::before {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+    }
+
+    .admin-sidebar nav,
+    .manager-sidebar nav,
+    .staff-sidebar nav {
+        flex-direction: row;
+        gap: 4px;
+    }
+
+    .admin-sidebar nav a,
+    .manager-sidebar nav a,
+    .staff-sidebar nav a {
+        padding: 9px 13px;
+        white-space: nowrap;
+    }
+
+    .admin-sidebar nav a:hover,
+    .manager-sidebar nav a:hover,
+    .staff-sidebar nav a:hover,
+    .admin-sidebar nav a.active,
+    .manager-sidebar nav a.active,
+    .staff-sidebar nav a.active {
+        padding-left: 13px;
+    }
+
+    .admin-sidebar nav a.active::before,
+    .manager-sidebar nav a.active::before,
+    .staff-sidebar nav a.active::before {
+        display: none;
+    }
+
+    .admin-main,
+    .manager-main,
+    .staff-main {
+        width: 100%;
+        margin-left: 0;
+        min-height: 0;
+    }
+
+    .admin-header,
+    .manager-header,
+    .staff-header {
+        position: static;
+        height: 60px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header nav { padding: 0 16px; }
+    .main-content { padding: 22px 16px; }
+
+    .user-body { padding: 18px 12px; }
+    .user-content { padding: 18px 16px; }
+
+    .admin-header,
+    .manager-header,
+    .staff-header {
+        padding: 0 16px;
+    }
+
+    .admin-header h3,
+    .manager-header h3,
+    .staff-header h3 {
+        font-size: 16px;
+    }
+
+    .admin-user span:first-child,
+    .manager-user span:first-child,
+    .staff-user span:first-child {
+        display: none;
+    }
+
+    .admin-content,
+    .manager-content,
+    .staff-content {
+        padding: 12px 8px 20px;
+    }
+
+    .auth-container {
+        padding: 30px 20px 26px;
+        border-radius: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-container { animation: none; }
+
+    .back-button,
+    .main-header nav a,
+    .user-side-link,
+    .admin-sidebar nav a,
+    .manager-sidebar nav a,
+    .staff-sidebar nav a { transition: none; }
+}

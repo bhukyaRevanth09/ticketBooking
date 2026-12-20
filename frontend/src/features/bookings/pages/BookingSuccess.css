@@ -1,0 +1,103 @@
+/* src/features/booking/pages/BookingSuccess.css */
+
+.success-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 32px 16px;
+    text-align: center;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 32px 28px;
+    border: 1px solid #e3e5ea;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(20, 24, 40, 0.08);
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.success-icon--ok {
+    background: #e2f3ea;
+    color: #17623d;
+}
+
+.success-icon--wait {
+    background: #fff3d6;
+    color: #8a5a00;
+}
+
+.success-icon--fail {
+    background: #fdecea;
+    color: #a1241c;
+}
+
+.success-card h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.success-sub {
+    margin: 0 0 22px;
+    color: #5b6170;
+    font-size: 14px;
+}
+
+.success-details {
+    margin: 0 0 24px;
+    padding: 0;
+    text-align: left;
+}
+
+.success-details > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef0f3;
+    font-size: 14px;
+}
+
+.success-details > div:last-child {
+    border-bottom: none;
+}
+
+.success-details dt {
+    color: #6b7280;
+}
+
+.success-details dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.success-button {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 10px;
+    background: #1f2430;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.success-button:hover {
+    background: #343b4d;
+}

@@ -1,0 +1,62 @@
+/* ResendOtp.css */
+
+.resend-otp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Resend button */
+.resend-otp button {
+    padding: 10px 20px;
+
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #2563eb;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.1s ease;
+}
+
+/* Hover */
+.resend-otp button:hover:not(:disabled) {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Click */
+.resend-otp button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Disabled */
+.resend-otp button:disabled {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Success message */
+.resend-otp .success-message {
+    margin: 0;
+    font-size: 13px;
+    color: #16a34a;
+}
+
+/* Error message */
+.resend-otp .error-message {
+    margin: 0;
+    font-size: 13px;
+    color: #dc2626;
+}

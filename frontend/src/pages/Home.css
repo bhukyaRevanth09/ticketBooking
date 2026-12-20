@@ -1,0 +1,451 @@
+/* ================================
+   HOME PAGE
+================================ */
+
+.home-page {
+    min-height: 100vh;
+    background: #f8fafc;
+    color: #172033;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ================================
+   HERO
+================================ */
+
+.home-hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 90px 24px;
+
+    text-align: center;
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(59, 130, 246, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(99, 102, 241, 0.15),
+            transparent 35%
+        ),
+        #0b1220;
+}
+
+.home-hero-content {
+    max-width: 850px;
+}
+
+
+/* Small professional label */
+
+.home-hero-content::before {
+    content: "SMART TICKETING PLATFORM";
+
+    display: inline-block;
+
+    margin-bottom: 22px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: #93c5fd;
+}
+
+
+.home-hero h1 {
+    margin: 0;
+
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.08;
+
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.home-hero p {
+    max-width: 650px;
+
+    margin: 25px auto 36px;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    color: #aeb9cc;
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+.home-hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.home-primary-btn,
+.home-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 160px;
+
+    padding: 14px 24px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+
+/* Primary */
+
+.home-primary-btn {
+    background: #2563eb;
+    color: white;
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.home-primary-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.3);
+}
+
+
+/* Secondary */
+
+.home-secondary-btn {
+    background: rgba(255, 255, 255, 0.06);
+
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.home-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    transform: translateY(-2px);
+}
+
+
+/* ================================
+   GENERAL SECTION
+================================ */
+
+.home-section {
+    max-width: 1180px;
+
+    margin: auto;
+
+    padding: 90px 24px;
+}
+
+.home-section-header {
+    margin-bottom: 50px;
+
+    text-align: center;
+}
+
+.home-section-header h2 {
+    margin: 0 0 12px;
+
+    font-size: 34px;
+    font-weight: 750;
+
+    letter-spacing: -0.8px;
+
+    color: #111827;
+}
+
+.home-section-header p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 16px;
+}
+
+
+/* ================================
+   CATEGORY CARDS
+================================ */
+
+.home-categories {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.home-category-card {
+    position: relative;
+
+    padding: 35px 30px;
+
+    background: white;
+
+    border: 1px solid #e5eaf1;
+
+    border-radius: 12px;
+
+    text-align: left;
+
+    text-decoration: none;
+    color: inherit;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.home-category-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #bfdbfe;
+
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.09);
+}
+
+
+/* Icon */
+
+.home-category-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+
+    font-size: 25px;
+}
+
+.home-category-card h3 {
+    margin: 0 0 10px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.home-category-card p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ================================
+   HOW IT WORKS
+================================ */
+
+.home-how-section {
+    max-width: none;
+
+    background: #f1f5f9;
+}
+
+.home-how-section .home-section-header,
+.home-steps {
+    max-width: 1180px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.home-steps {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.home-step {
+    padding: 35px 28px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+
+/* Number */
+
+.home-step span {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: #0f172a;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.home-step h3 {
+    margin: 0 0 10px;
+
+    font-size: 19px;
+
+    color: #111827;
+}
+
+.home-step p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ================================
+   CTA
+================================ */
+
+.home-cta {
+    padding: 90px 24px;
+
+    text-align: center;
+
+    background: #0b1220;
+
+    color: white;
+}
+
+.home-cta h2 {
+    margin: 0 0 14px;
+
+    font-size: 34px;
+    font-weight: 750;
+
+    letter-spacing: -0.7px;
+}
+
+.home-cta p {
+    margin: 0 auto 30px;
+
+    color: #aeb9cc;
+
+    font-size: 16px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+    .home-categories,
+    .home-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .home-category-card,
+    .home-step {
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .home-hero {
+        min-height: 520px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .home-hero {
+        padding: 70px 20px;
+    }
+
+    .home-hero h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .home-hero p {
+        font-size: 16px;
+    }
+
+    .home-hero-actions {
+        flex-direction: column;
+    }
+
+    .home-primary-btn,
+    .home-secondary-btn {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .home-section {
+        padding: 65px 20px;
+    }
+
+    .home-section-header h2 {
+        font-size: 30px;
+    }
+
+    .home-cta {
+        padding: 70px 20px;
+    }
+
+    .home-cta h2 {
+        font-size: 28px;
+    }
+}
