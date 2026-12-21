@@ -6,27 +6,16 @@ import { Link, useParams } from "react-router-dom";
 import managerApi from "../api/managerApi";
 import "./ManagerDashboard.css";
 
-/* ---------------------------------------------------------
-   CONFIG: adjust these to match your database / backend
-   --------------------------------------------------------- */
-
 // Status values used by your screens table
 const SCREEN_ACTIVE = "active";
 const SCREEN_INACTIVE = "inactive";
 
-/* ---------------------------------------------------------
-   Small helpers (defensive: works with snake_case or camelCase)
-   --------------------------------------------------------- */
+/* Helpers (work with snake_case or camelCase) */
 
-const asList = (response) => {
-    const data = response?.data;
-    return Array.isArray(data) ? data : [];
-};
+const asList = (response) => (Array.isArray(response?.data) ? response.data : []);
 
 const errorText = (err, fallback) =>
-    err?.response?.data?.error?.message ||
-    err?.response?.data?.message ||
-    fallback;
+    err?.response?.data?.error?.message || err?.response?.data?.message || fallback;
 
 const statusKey = (value) => String(value || "unknown").toLowerCase();
 
@@ -35,11 +24,7 @@ const formatDate = (value) => {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return String(value);
 
-    return date.toLocaleDateString(undefined, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
+    return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 };
 
 const formatTime = (value) => {
@@ -52,10 +37,7 @@ const formatTime = (value) => {
     const date = new Date(text);
     if (Number.isNaN(date.getTime())) return text;
 
-    return date.toLocaleTimeString(undefined, {
-        hour: "2-digit",
-        minute: "2-digit",
-    });
+    return date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 };
 
 const showDate = (show) => show.show_date || show.showDate || show.date || show.start_time || show.startTime;
@@ -65,6 +47,13 @@ const showScreen = (show) => show.screen_name || show.screenName || show.screen?
 const screenName = (screen) => screen.name || screen.screen_name || `Screen ${screen.id}`;
 const screenFormat = (screen) => screen.screen_type || screen.screenType || screen.format || screen.sound_system || "";
 const screenSeats = (screen) => screen.total_seats ?? screen.totalSeats ?? screen.capacity ?? null;
+
+// "YYYY-MM-DD" in local time (toISOString would give the UTC date)
+const localDay = (offset = 0) => {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    return d.toLocaleDateString("en-CA");
+};
 
 const theatreAddress = (t) =>
     [
@@ -77,20 +66,13 @@ const theatreAddress = (t) =>
         .join(", ");
 
 const StatusBadge = ({ value }) => (
-    <span className={`md-badge md-badge-${statusKey(value)}`}>
-        {String(value || "Unknown")}
-    </span>
+    <span className={`md-badge md-badge-${statusKey(value)}`}>{String(value || "Unknown")}</span>
 );
-
-/* ---------------------------------------------------------
-   Component
-   --------------------------------------------------------- */
 
 const ManagerDashboard = () => {
     const params = useParams();
 
-    // The manager's theatre comes from the server, which reads the
-    // theatre id from the access token (never from localStorage).
+    // The theatre comes from the server, which reads it from the access token
     const [theatre, setTheatre] = useState(null);
     const [resolving, setResolving] = useState(true);
 
@@ -103,7 +85,6 @@ const ManagerDashboard = () => {
         const loadTheatre = async () => {
             try {
                 const response = await managerApi.getMyTheatre();
-
                 if (!cancelled) setTheatre(response?.data || null);
             } catch {
                 if (!cancelled) setTheatre(null);
@@ -126,6 +107,7 @@ const ManagerDashboard = () => {
     const [tab, setTab] = useState("screens");
     const [search, setSearch] = useState("");
     const [busyId, setBusyId] = useState(null);
+    const [dateFilter, setDateFilter] = useState(""); // "" = all dates
 
     const base = `/manager/theatres/${theatreId}`;
 
@@ -157,19 +139,14 @@ const ManagerDashboard = () => {
         loadData();
     }, [loadData]);
 
-    /* ---------- Derived stats ---------- */
+    /* Derived stats */
 
     const stats = useMemo(() => {
-        const activeScreens = screens.filter(
-            (s) => statusKey(s.status) === SCREEN_ACTIVE
-        ).length;
+        const activeScreens = screens.filter((s) => statusKey(s.status) === SCREEN_ACTIVE).length;
 
-        const totalSeats = screens.reduce(
-            (sum, s) => sum + (Number(screenSeats(s)) || 0),
-            0
-        );
+        const totalSeats = screens.reduce((sum, s) => sum + (Number(screenSeats(s)) || 0), 0);
 
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localDay();
         const upcoming = shows.filter((show) => {
             const d = String(showDate(show) || "").slice(0, 10);
             return d && d >= today;
@@ -178,7 +155,7 @@ const ManagerDashboard = () => {
         return { activeScreens, totalSeats, upcoming };
     }, [screens, shows]);
 
-    /* ---------- Filtered lists ---------- */
+    /* Filtered lists */
 
     const query = search.toLowerCase().trim();
 
@@ -195,16 +172,20 @@ const ManagerDashboard = () => {
 
     const filteredShows = useMemo(
         () =>
-            shows.filter(
-                (s) =>
-                    !query ||
-                    showMovie(s).toLowerCase().includes(query) ||
-                    showScreen(s).toLowerCase().includes(query)
-            ),
-        [shows, query]
+            shows
+                .filter(
+                    (s) =>
+                        (!dateFilter || String(showDate(s)).slice(0, 10) === dateFilter) &&
+                        (!query ||
+                            showMovie(s).toLowerCase().includes(query) ||
+                            showScreen(s).toLowerCase().includes(query))
+                )
+                // newest first
+                .sort((a, b) => String(showDate(b)).localeCompare(String(showDate(a)))),
+        [shows, query, dateFilter]
     );
 
-    /* ---------- Actions ---------- */
+    /* Actions */
 
     const runAction = async (id, action, failText) => {
         try {
@@ -220,10 +201,7 @@ const ManagerDashboard = () => {
     };
 
     const toggleScreen = (screen) => {
-        const next =
-            statusKey(screen.status) === SCREEN_ACTIVE
-                ? SCREEN_INACTIVE
-                : SCREEN_ACTIVE;
+        const next = statusKey(screen.status) === SCREEN_ACTIVE ? SCREEN_INACTIVE : SCREEN_ACTIVE;
 
         runAction(
             `screen-${screen.id}`,
@@ -252,8 +230,6 @@ const ManagerDashboard = () => {
         );
     };
 
-    /* ---------- Finding the manager's theatre ---------- */
-
     if (resolving) {
         return (
             <div className="md-page">
@@ -266,24 +242,17 @@ const ManagerDashboard = () => {
         );
     }
 
-    /* ---------- No theatre ---------- */
-
     if (!theatreId) {
         return (
             <div className="md-page">
                 <div className="md-card md-empty">
                     <div className="md-empty-icon">▣</div>
                     <h3>No theatre assigned</h3>
-                    <p>
-                        We couldn't find a theatre linked to your account. Please
-                        contact the admin to assign one.
-                    </p>
+                    <p>We couldn't find a theatre linked to your account. Please contact the admin to assign one.</p>
                 </div>
             </div>
         );
     }
-
-    /* ---------- Render ---------- */
 
     const stat = (label, value, hint) => (
         <div className="md-stat">
@@ -295,27 +264,20 @@ const ManagerDashboard = () => {
 
     return (
         <div className="md-page">
-
             {/* Header */}
             <div className="md-header">
                 <div>
                     <span className="md-eyebrow">Manager console</span>
                     <h1 className="md-title">Theatre overview</h1>
-                    <p className="md-subtitle">
-                        Monitor your screens and showtimes at a glance.
-                    </p>
+                    <p className="md-subtitle">Monitor your screens and showtimes at a glance.</p>
                 </div>
 
                 <div className="md-header-actions">
-                    <button
-                        className="md-btn md-btn-secondary"
-                        onClick={loadData}
-                        disabled={loading}
-                    >
+                    <button className="md-btn md-btn-secondary" onClick={loadData} disabled={loading}>
                         ↻ Refresh
                     </button>
 
-                    <Link to={`/manager/shows`} className="md-btn md-btn-primary">
+                    <Link to="/manager/shows" className="md-btn md-btn-primary">
                         + Schedule show
                     </Link>
                 </div>
@@ -331,9 +293,7 @@ const ManagerDashboard = () => {
             {theatre && (
                 <section className="md-theatre">
                     <div className="md-theatre-main">
-                        <div className="md-theatre-icon">
-                            {(theatre.name || "T").charAt(0).toUpperCase()}
-                        </div>
+                        <div className="md-theatre-icon">{(theatre.name || "T").charAt(0).toUpperCase()}</div>
 
                         <div className="md-theatre-text">
                             <div className="md-theatre-title-row">
@@ -375,26 +335,21 @@ const ManagerDashboard = () => {
 
             {/* Panel */}
             <section className="md-card md-panel">
-
                 <div className="md-panel-head">
                     <div className="md-tabs" role="tablist">
-                        <button
-                            role="tab"
-                            aria-selected={tab === "screens"}
-                            className={`md-tab ${tab === "screens" ? "is-active" : ""}`}
-                            onClick={() => setTab("screens")}
-                        >
-                            Screens <span className="md-tab-count">{screens.length}</span>
-                        </button>
-
-                        <button
-                            role="tab"
-                            aria-selected={tab === "shows"}
-                            className={`md-tab ${tab === "shows" ? "is-active" : ""}`}
-                            onClick={() => setTab("shows")}
-                        >
-                            Shows <span className="md-tab-count">{shows.length}</span>
-                        </button>
+                        {[["screens", "Screens", screens.length], ["shows", "Shows", shows.length]].map(
+                            ([key, label, count]) => (
+                                <button
+                                    key={key}
+                                    role="tab"
+                                    aria-selected={tab === key}
+                                    className={`md-tab ${tab === key ? "is-active" : ""}`}
+                                    onClick={() => setTab(key)}
+                                >
+                                    {label} <span className="md-tab-count">{count}</span>
+                                </button>
+                            )
+                        )}
                     </div>
 
                     <div className="md-panel-tools">
@@ -408,14 +363,13 @@ const ManagerDashboard = () => {
                         </div>
 
                         {tab === "screens" && (
-                            <Link to={`/manager/screens`} className="md-btn md-btn-secondary md-btn-sm">
+                            <Link to="/manager/screens" className="md-btn md-btn-secondary md-btn-sm">
                                 + Add screen
                             </Link>
                         )}
                     </div>
                 </div>
 
-                {/* Loading */}
                 {loading && (
                     <div className="md-skeleton-list">
                         {[1, 2, 3, 4].map((i) => (
@@ -425,8 +379,8 @@ const ManagerDashboard = () => {
                 )}
 
                 {/* Screens */}
-                {!loading && tab === "screens" && (
-                    filteredScreens.length === 0 ? (
+                {!loading && tab === "screens" &&
+                    (filteredScreens.length === 0 ? (
                         <div className="md-empty">
                             <div className="md-empty-icon">▣</div>
                             <h3>No screens found</h3>
@@ -468,7 +422,6 @@ const ManagerDashboard = () => {
                                             >
                                                 Manage
                                             </Link>
-
                                             <button
                                                 className="md-btn md-btn-secondary md-btn-sm"
                                                 onClick={() => toggleScreen(screen)}
@@ -476,7 +429,6 @@ const ManagerDashboard = () => {
                                             >
                                                 {busy ? "..." : isActive ? "Deactivate" : "Activate"}
                                             </button>
-
                                             <button
                                                 className="md-btn md-btn-danger md-btn-sm"
                                                 onClick={() => removeScreen(screen)}
@@ -489,19 +441,43 @@ const ManagerDashboard = () => {
                                 );
                             })}
                         </div>
-                    )
+                    ))}
+
+                {/* Date filter */}
+                {!loading && tab === "shows" && (
+                    <div className="md-datebar">
+                        {[["All", ""], ["Today", localDay()], ["Tomorrow", localDay(1)]].map(([label, value]) => (
+                            <button
+                                key={label}
+                                className={`md-btn md-btn-sm ${dateFilter === value ? "md-btn-primary" : "md-btn-secondary"}`}
+                                aria-pressed={dateFilter === value}
+                                onClick={() => setDateFilter(value)}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                        <input
+                            type="date"
+                            aria-label="Filter shows by date"
+                            value={dateFilter}
+                            onChange={(e) => setDateFilter(e.target.value)}
+                        />
+                        <span>{filteredShows.length} shows</span>
+                    </div>
                 )}
 
                 {/* Shows */}
-                {!loading && tab === "shows" && (
-                    filteredShows.length === 0 ? (
+                {!loading && tab === "shows" &&
+                    (filteredShows.length === 0 ? (
                         <div className="md-empty">
                             <div className="md-empty-icon">▣</div>
                             <h3>No shows found</h3>
                             <p>
                                 {shows.length === 0
                                     ? "Schedule a show to start selling tickets."
-                                    : "No shows match your search."}
+                                    : dateFilter
+                                      ? "No shows match this date. Pick another date or choose All."
+                                      : "No shows match your search."}
                             </p>
                         </div>
                     ) : (
@@ -517,7 +493,6 @@ const ManagerDashboard = () => {
                                         <th aria-label="Actions" />
                                     </tr>
                                 </thead>
-
                                 <tbody>
                                     {filteredShows.map((show) => {
                                         const busy = busyId === `show-${show.id}`;
@@ -537,7 +512,6 @@ const ManagerDashboard = () => {
                                                         >
                                                             View
                                                         </Link>
-
                                                         <button
                                                             className="md-btn md-btn-danger md-btn-sm"
                                                             onClick={() => removeShow(show)}
@@ -553,8 +527,7 @@ const ManagerDashboard = () => {
                                 </tbody>
                             </table>
                         </div>
-                    )
-                )}
+                    ))}
             </section>
         </div>
     );

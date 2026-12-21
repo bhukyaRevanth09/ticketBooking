@@ -287,6 +287,25 @@ const adminApi = {
         return response.data;
     },
 
+        // BOOKING REPORTS
+
+    
+    getReportSummary: async (params = {}) => {
+        const response = await apiClient.get("/admin/report/summary", { params });
+        return response.data;
+    },
+
+    getTheatreReports: async () => {
+        const response = await apiClient.get("/admin/report/theatres");
+        return response.data;
+    },
+
+  
+    getShowReports: async (params = {}) => {
+        const response = await apiClient.get("/admin/report/shows", { params });
+        return response.data;
+    }
+
 };
 
 export default adminApi;

@@ -267,7 +267,28 @@ const managerApi = {
         );
 
         return response.data;
-    }
+    },
+
+
+
+
+        // BOOKING REPORTS 
+
+    getReportSummary: async () => {
+        const response = await apiClient.get("/manager/report/summary");
+        return response.data;
+    },
+
+    
+    getShowReports: async (params = {}) => {
+        const response = await apiClient.get("/manager/report/shows", { params });
+        return response.data;
+    },
+    // booked tickets 
+    getShowBookings: async (showId) => {
+    const response = await apiClient.get(`/manager/report/shows/${showId}/bookings`);
+    return response.data;
+},
 };
 
 export default managerApi;

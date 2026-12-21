@@ -17,6 +17,8 @@ import ManagerDashboard from "../features/manager/pages/Managerdashboard"
 import ManagerScreens from "../features/manager/pages/screens/managerScreens";
 import ManagerSeats from "../features/manager/pages/seats/ManagerSeats";
 import ManagerShows from "../features/manager/pages/shows/ManagerShows";
+import ManagerBooking from "../features/manager/pages/bookings/ManagerBookingReport";
+import ShowBookings from "../features/manager/pages/bookings/ShowBookings";
 
 const ManagerRouter = {
 
@@ -62,6 +64,13 @@ const ManagerRouter = {
 
 
                         { path: "shows", element: <ManagerShows /> },
+
+                        {
+                            path:"bookings", element :<ManagerBooking/>
+                        },
+                        {
+                            path:"/manager/bookings" , element:<ShowBookings/>
+                        },
                   
                            {
                          path:'/manager/profile',

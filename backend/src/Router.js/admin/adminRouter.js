@@ -6,6 +6,7 @@ import theatreRouter from "./theatreRouter.js";
 import userRouter from "./userRouter.js";
 import movieRouter from "./movieRouter.js";
 import showRouter from './showRouter.js'
+import reportAdminRouter from './reportAdminRouter.js'
 
 const adminRouter = express.Router();
 
@@ -26,5 +27,9 @@ adminRouter.use("/users", userRouter);
 
 // Movies
 adminRouter.use("/movies", movieRouter);
+
+
+// report 
+adminRouter.use("/report",reportAdminRouter)
 
 export default adminRouter;

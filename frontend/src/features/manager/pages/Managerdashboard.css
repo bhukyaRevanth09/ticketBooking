@@ -789,6 +789,86 @@
     overflow-wrap: anywhere;
 }
 
+.md-page .md-datebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.md-page .md-datebar input { height: 34px; padding: 0 10px; border: 1px solid var(--md-line); border-radius: 8px; font: inherit; color: var(--md-ink); }
+.md-page .md-datebar span { margin-left: auto; color: var(--md-muted); font-size: 13px; }
+
+/* ---------- Date filter ---------- */
+
+.md-page .md-datebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border: 1px solid var(--md-line);
+    border-radius: 14px;
+    background: var(--md-wash);
+}
+
+.md-page .md-datebar .md-btn {
+    min-width: 84px;
+    min-height: 38px;
+    border-radius: 999px;
+}
+
+.md-page .md-datebar input[type="date"] {
+    width: 180px;
+    height: 38px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--md-line);
+    border-radius: 999px;
+    background: var(--md-surface);
+    color: var(--md-ink);
+    color-scheme: light;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.md-page .md-datebar input[type="date"]:hover {
+    border-color: var(--md-gold);
+}
+
+.md-page .md-datebar input[type="date"]:focus-visible {
+    outline: none;
+    border-color: var(--md-gold);
+    box-shadow: 0 0 0 4px var(--md-gold-ring);
+}
+
+
+.md-page .md-datebar > span {
+    margin-left: auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--md-gold-soft);
+    color: var(--md-gold-deep);
+    font-size: 12px;
+    font-weight: 700;
+}
+.md-page .md-datebar {
+    margin: 4px 0 22px;              
+}
+
+.md-page .md-datebar input[type="date"] {
+    margin: 0 0 0 12px;             
+}
+
+@media (max-width: 640px) {
+    .md-page .md-datebar input[type="date"] {
+        margin: 8px 0 0;             
+    }
+}
+
+@media (max-width: 640px) {
+    .md-page .md-datebar .md-btn { flex: 1; min-width: 0; }
+    .md-page .md-datebar input[type="date"] { width: 100%; }
+    .md-page .md-datebar > span { margin: 0 auto; }
+}
+
 @media (max-width: 960px) {
     .md-page .md-theatre { flex-direction: column; align-items: flex-start; }
     .md-page .md-theatre-meta { justify-content: flex-start; }

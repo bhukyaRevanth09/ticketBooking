@@ -6,6 +6,7 @@ import screenRouter from "./screenRouter.js";
 import seatRouter from "./seatRouter.js";
 import showRouter from "./showRouter.js";
 import movieRouter from "./movieRouter.js";
+import reportManagerRouter from './reportManagerRouter.js'
 
 const managerRouter = express.Router();
 
@@ -26,5 +27,8 @@ managerRouter.use("/", showRouter);
 
 // Movies
 managerRouter.use("/", movieRouter);
+
+//reports
+managerRouter.use("/report",reportManagerRouter)
 
 export default managerRouter;
