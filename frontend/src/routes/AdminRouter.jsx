@@ -34,6 +34,10 @@ import MovieDetails from "../features/admin/pages/movies/MovieDetails";
 // shows
 import AdminShows from "../features/admin/pages/shows/AdminShows";
 
+
+// bookings
+import AdminBookingReports from "../features/admin/pages/bookings/AdminBookingReports";
+
 const AdminRouter = {
     path: "/admin",
     element: <ProtectedRoute />,
@@ -133,6 +137,13 @@ const AdminRouter = {
                             path: "shows",
                             element: <AdminShows />,
                           },
+
+                        //   booking
+
+                        {
+                            path:'bookings',
+                            element:<AdminBookingReports/>
+                        },
                          {
                          path:'profile',
                          element:<UserProfile/>

@@ -1,21 +1,54 @@
+
 import express from "express";
-import { authenticateAccessToken } from "../../middleware/authenticateAccessToken.js";
-import AppError from "../../errors/AppError.js";
 
-import { adminSummary,adminTheatres,adminShows } from "../../controllers/reportController.js";
+import {
+    authenticateAccessToken
+} from "../../middleware/authenticateAccessToken.js";
 
-const ADMIN_ROLE_ID = 1; // check your admin role id
+import {
+    requireRole
+} from "../../middleware/requireRole.js";
 
-const adminOnly = (req, res, next) =>
-    Number(req.user?.role_id) === ADMIN_ROLE_ID
-        ? next()
-        : next(new AppError("Admin access only", 403, "FORBIDDEN"));
+import {
+    requirePermission
+} from "../../middleware/requirePremissions.js";
+
+import {
+    adminSummary,
+    adminTheatres,
+    adminShows
+} from "../../controllers/reportController.js";
+
+import {
+    PERMISSIONS,
+    ROLES
+} from "../../constants/role.js";
 
 const router = express.Router();
-router.use(authenticateAccessToken, adminOnly);
 
-router.get("/summary", adminSummary);
-router.get("/theatres", adminTheatres);
-router.get("/shows", adminShows);
+// 1. Authentication
+router.use(authenticateAccessToken);
+
+// 2. Role validation
+router.use(requireRole(ROLES.SUPER_ADMIN));
+
+// 3. Individual permission validation
+router.get(
+    "/summary",
+    requirePermission(PERMISSIONS.REPORT_READ),
+    adminSummary
+);
+
+router.get(
+    "/theatres",
+    requirePermission(PERMISSIONS.REPORT_READ),
+    adminTheatres
+);
+
+router.get(
+    "/shows",
+    requirePermission(PERMISSIONS.REPORT_READ),
+    adminShows
+);
 
 export default router;
