@@ -1,28 +1,17 @@
-
 import express from "express";
 
-import {
-    authenticateAccessToken
-} from "../../middleware/authenticateAccessToken.js";
-
-import {
-    requireRole
-} from "../../middleware/requireRole.js";
-
-import {
-    requirePermission
-} from "../../middleware/requirePremissions.js";
+import { authenticateAccessToken } from "../../middleware/authenticateAccessToken.js";
+import { requireRole } from "../../middleware/requireRole.js";
+import { requirePermission } from "../../middleware/requirePremissions.js";
 
 import {
     adminSummary,
     adminTheatres,
-    adminShows
+    adminShows,
+    adminBookingAnalytics
 } from "../../controllers/reportController.js";
 
-import {
-    PERMISSIONS,
-    ROLES
-} from "../../constants/role.js";
+import { PERMISSIONS, ROLES } from "../../constants/role.js";
 
 const router = express.Router();
 
@@ -33,22 +22,9 @@ router.use(authenticateAccessToken);
 router.use(requireRole(ROLES.SUPER_ADMIN));
 
 // 3. Individual permission validation
-router.get(
-    "/summary",
-    requirePermission(PERMISSIONS.REPORT_READ),
-    adminSummary
-);
-
-router.get(
-    "/theatres",
-    requirePermission(PERMISSIONS.REPORT_READ),
-    adminTheatres
-);
-
-router.get(
-    "/shows",
-    requirePermission(PERMISSIONS.REPORT_READ),
-    adminShows
-);
+router.get("/summary", requirePermission(PERMISSIONS.REPORT_READ), adminSummary);
+router.get("/theatres", requirePermission(PERMISSIONS.REPORT_READ), adminTheatres);
+router.get("/shows", requirePermission(PERMISSIONS.REPORT_READ), adminShows);
+router.get("/bookings/analytics", requirePermission(PERMISSIONS.REPORT_READ), adminBookingAnalytics);
 
 export default router;

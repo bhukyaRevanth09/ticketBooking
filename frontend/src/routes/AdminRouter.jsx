@@ -35,8 +35,9 @@ import MovieDetails from "../features/admin/pages/movies/MovieDetails";
 import AdminShows from "../features/admin/pages/shows/AdminShows";
 
 
-// bookings
-import AdminBookingReports from "../features/admin/pages/bookings/AdminBookingReports";
+// reports
+import AdminBookingReports from "../features/admin/pages/report/AdminBookingReports";
+import BookingAnalytics from "../features/admin/pages/report/BookingAnalytics";
 
 const AdminRouter = {
     path: "/admin",
@@ -138,11 +139,15 @@ const AdminRouter = {
                             element: <AdminShows />,
                           },
 
-                        //   booking
+                        //  report
 
                         {
                             path:'bookings',
                             element:<AdminBookingReports/>
+                        },
+                        {
+                            path:'reports',
+                            element:<BookingAnalytics/>
                         },
                          {
                          path:'profile',

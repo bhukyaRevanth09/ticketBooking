@@ -1,0 +1,10 @@
+.ba-section { margin-top: 24px; }
+.ba-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ba-tabs button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+.ba-tabs button[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
+.ba-bars { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; }
+.ba-bars li { display: grid; grid-template-columns: minmax(90px, 220px) 1fr 48px; gap: 12px; align-items: center; padding: 7px 0; font-size: 14px; }
+.ba-bars span { overflow-wrap: anywhere; }
+.ba-bars i { height: 10px; border-radius: 99px; background: var(--soft); }
+.ba-bars em { display: block; height: 100%; border-radius: 99px; background: var(--plum); }
+.ba-bars b { text-align: right; }

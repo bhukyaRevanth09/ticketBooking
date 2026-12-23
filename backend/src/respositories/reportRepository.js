@@ -16,6 +16,23 @@ const STATS = (condition = "1 = 1") => `
     COALESCE(SUM(IF(b.status = 'confirmed' AND ${condition}, b.seat_count, 0)), 0) AS seats_sold,
     COALESCE(SUM(IF(b.status = 'confirmed' AND ${condition}, b.total_amount, 0)), 0) AS revenue`;
 
+// Analytics helpers
+const query = async (sql) => (await pool.query(sql))[0];
+
+const trend = (format, since) =>
+    query(`SELECT DATE_FORMAT(created_at, '${format}') AS label, COUNT(*) AS total
+           FROM bookings ${since ? `WHERE created_at >= CURDATE() - INTERVAL ${since}` : ""}
+           GROUP BY label ORDER BY label`);
+
+const top = (name, groupBy) =>
+    query(`SELECT ${name} AS label, COUNT(*) AS total
+           FROM bookings b
+           INNER JOIN shows s ON s.id = b.show_id
+           INNER JOIN movies m ON m.id = s.movie_id
+           INNER JOIN theatres t ON t.id = s.theatre_id
+           WHERE b.status = 'confirmed'
+           GROUP BY ${groupBy} ORDER BY total DESC LIMIT 10`);
+
 const reportRepository = {
 
     async findManagerTheatreId(userId) {
@@ -25,8 +42,6 @@ const reportRepository = {
         );
         return rows[0]?.theatre_id ?? null;
     },
-
-    
 
     // theatreId = null means all theatres
     async getSummary(theatreId) {
@@ -78,12 +93,13 @@ const reportRepository = {
         }
         if (period === "month") {
             where.push(`s.start_time >= ${MONTH_START} AND s.start_time < ${NEXT_MONTH}`);
-        }if (period === "today") {
-    where.push("s.start_time >= CURDATE() AND s.start_time < CURDATE() + INTERVAL 1 DAY");
+        }
+        if (period === "today") {
+            where.push("s.start_time >= CURDATE() AND s.start_time < CURDATE() + INTERVAL 1 DAY");
         }
         if (period === "tomorrow") {
-    where.push("s.start_time >= CURDATE() + INTERVAL 1 DAY AND s.start_time < CURDATE() + INTERVAL 2 DAY");
-   }
+            where.push("s.start_time >= CURDATE() + INTERVAL 1 DAY AND s.start_time < CURDATE() + INTERVAL 2 DAY");
+        }
         const whereSql = where.join(" AND ");
 
         const [[count]] = await pool.query(
@@ -114,31 +130,59 @@ const reportRepository = {
 
         return { rows, total: Number(count.total) };
     },
-    async findTheatreShow(showId, theatreId) {
-    const [rows] = await pool.execute(
-        `SELECT id FROM shows WHERE id = ? AND theatre_id = ?`,
-        [showId, theatreId]
-    );
-    return rows[0] || null;
-},
 
-async getShowBookings(showId) {
-    const [rows] = await pool.execute(
-        `SELECT b.id AS booking_id, u.name AS customer_name, u.email AS customer_email,
-                b.status, b.total_amount,
-                DATE_FORMAT(b.created_at, '%d %b, %h:%i %p') AS booked_at,
-                (SELECT GROUP_CONCAT(se.seat_label ORDER BY se.seat_row, se.seat_number SEPARATOR ', ')
-                 FROM booking_seats bs
-                 INNER JOIN seats se ON se.id = bs.seat_id
-                 WHERE bs.booking_id = b.id) AS seats
-         FROM bookings b
-         INNER JOIN users u ON u.id = b.user_id
-         WHERE b.show_id = ?
-         ORDER BY b.created_at DESC`,
-        [showId]
-    );
-    return rows;
-},
+    async findTheatreShow(showId, theatreId) {
+        const [rows] = await pool.execute(
+            `SELECT id FROM shows WHERE id = ? AND theatre_id = ?`,
+            [showId, theatreId]
+        );
+        return rows[0] || null;
+    },
+
+    async getShowBookings(showId) {
+        const [rows] = await pool.execute(
+            `SELECT b.id AS booking_id, u.name AS customer_name, u.email AS customer_email,
+                    b.status, b.total_amount,
+                    DATE_FORMAT(b.created_at, '%d %b, %h:%i %p') AS booked_at,
+                    (SELECT GROUP_CONCAT(se.seat_label ORDER BY se.seat_row, se.seat_number SEPARATOR ', ')
+                     FROM booking_seats bs
+                     INNER JOIN seats se ON se.id = bs.seat_id
+                     WHERE bs.booking_id = b.id) AS seats
+             FROM bookings b
+             INNER JOIN users u ON u.id = b.user_id
+             WHERE b.show_id = ?
+             ORDER BY b.created_at DESC`,
+            [showId]
+        );
+        return rows;
+    },
+
+    async getAnalytics() {
+        const [status, daily, weekly, monthly, yearly, theatre, movie, show, [totals]] =
+            await Promise.all([
+                query("SELECT LOWER(status) AS label, COUNT(*) AS total FROM bookings GROUP BY label"),
+                trend("%Y-%m-%d", "29 DAY"),
+                trend("%x-W%v", "11 WEEK"),
+                trend("%Y-%m", "11 MONTH"),
+                trend("%Y"),
+                top("t.name", "t.id, t.name"),
+                top("m.title", "m.id, m.title"),
+                top("CONCAT(m.title, ' - ', DATE_FORMAT(s.start_time, '%d %b %h:%i %p'))",
+                    "s.id, m.title, s.start_time"),
+                query(`SELECT
+                        (SELECT DATEDIFF(CURDATE(), MIN(created_at)) + 1 FROM bookings) AS days,
+                        (SELECT COUNT(*) FROM booking_seats bs
+                         INNER JOIN bookings b ON b.id = bs.booking_id
+                         WHERE b.status = 'confirmed') AS tickets`),
+            ]);
+
+        return {
+            status,
+            trends: { daily, weekly, monthly, yearly },
+            top: { theatre, movie, show },
+            totals,
+        };
+    },
 };
 
 export default reportRepository;

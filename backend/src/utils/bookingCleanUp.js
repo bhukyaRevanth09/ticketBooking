@@ -1,13 +1,4 @@
-// backend/utils/bookingCleanup.js
-// Releases seats of bookings that were abandoned during payment
-// (browser closed, internet lost, user just left). Runs every minute.
-//
-// What it frees: booking_seats rows deleted, booking marked 'expired',
-// unpaid payment rows marked 'failed'. The Redis locks expire on their own (5 minutes).
-//
-// Start it ONCE when the server starts:
-//     import { startBookingCleanup } from "./utils/bookingCleanup.js";
-//     startBookingCleanup();
+
 
 import bookingRepository from "../respositories/bookingRepository.js";
 

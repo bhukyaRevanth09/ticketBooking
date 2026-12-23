@@ -4,6 +4,7 @@ import "./AdminBookingReports.css";
 
 const MONEY = /revenue|amount|price|sales|collection/i;
 const DATE = /_time$|_at$|date/i;
+const CARDS = [/revenue|collection|sales|amount/i, /booking/i, /ticket|seat/i, /show/i];
 
 const label = (key) => key.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
@@ -22,6 +23,19 @@ const flatten = (obj, prefix = "") =>
         return value && typeof value === "object" ? flatten(value, name) : [[name, value]];
     });
 
+// One card per topic, in the order of CARDS
+const pickCards = (entries) => {
+    const usable = entries.filter(
+        ([k, v]) =>
+            !/cancel|pending|failed|available|_id$/i.test(k) &&
+            v !== null && v !== "" && !Number.isNaN(Number(v))
+    );
+    return CARDS.reduce((picked, pattern) => {
+        const match = usable.find(([k]) => pattern.test(k) && !picked.some(([p]) => p === k));
+        return match ? [...picked, match] : picked;
+    }, []);
+};
+
 const toRows = (data) =>
     Array.isArray(data) ? data : Object.values(data || {}).find(Array.isArray) || [];
 
@@ -32,12 +46,14 @@ const belongsTo = (show, theatre) =>
         ? String(show.theatre_id) === String(theatre.theatre_id ?? theatre.id)
         : show.theatre_name === theatreName(theatre);
 
+const theatreKey = (t) => t.theatre_id ?? t.id ?? theatreName(t);
+
 const visibleKeys = (row) =>
     Object.keys(row || {}).filter((k) => k !== "id" && !k.endsWith("_id"));
 
 const AdminBookingReports = () => {
     const [report, setReport] = useState(null);
-    const [selected, setSelected] = useState(null);
+    const [selectedId, setSelectedId] = useState(null);
     const [search, setSearch] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
@@ -45,7 +61,6 @@ const AdminBookingReports = () => {
     const load = useCallback(async () => {
         setLoading(true);
         setError("");
-        setSelected(null);
         try {
             const [summary, theatres, shows] = await Promise.all([
                 adminApi.getReportSummary(),
@@ -67,6 +82,21 @@ const AdminBookingReports = () => {
     useEffect(() => {
         load();
     }, [load]);
+
+    // Stored as an id, so the selection survives a refresh
+    const selected = report?.theatres.find((t) => theatreKey(t) === selectedId) ?? null;
+
+    // Cards: overall totals, or the totals of the selected theatre
+    const stats = pickCards(
+        selected
+            ? visibleKeys(selected).map((k) => [k, selected[k]])
+            : report?.summary ?? []
+    );
+
+    const chooseTheatre = (theatre) => {
+        setSelectedId(theatre ? theatreKey(theatre) : null);
+        setSearch("");
+    };
 
     const query = search.trim().toLowerCase();
     const shows = (report?.shows ?? []).filter(
@@ -95,12 +125,19 @@ const AdminBookingReports = () => {
                     {error} Press Refresh to try again.
                 </p>
             )}
-            {loading && !report && <p className="br-empty">Loading your report...</p>}
+            {loading && !report && (
+                <div className="br-skeleton" role="status" aria-label="Loading your report">
+                    <span /><span /><span /><span />
+                </div>
+            )}
 
             {report && (
-                <>
-                    <dl className="br-summary">
-                        {report.summary.map(([key, value]) => (
+                <div className={loading ? "br-content is-refreshing" : "br-content"} aria-busy={loading}>
+                    <h2 className="br-scope" aria-live="polite">
+                        {selected ? `${theatreName(selected)} bookings` : "Overall bookings"}
+                    </h2>
+                    <dl className="br-summary" key={selected ? theatreName(selected) : "all"}>
+                        {stats.map(([key, value]) => (
                             <div key={key}>
                                 <dt>{label(key)}</dt>
                                 <dd>{format(key, value)}</dd>
@@ -113,7 +150,7 @@ const AdminBookingReports = () => {
                             <button
                                 type="button"
                                 className={!selected ? "active" : ""}
-                                onClick={() => setSelected(null)}
+                                onClick={() => chooseTheatre(null)}
                             >
                                 <strong>All theatres</strong>
                             </button>
@@ -123,7 +160,7 @@ const AdminBookingReports = () => {
                                     key={theatre.theatre_id ?? theatre.id ?? i}
                                     className={selected === theatre ? "active" : ""}
                                     aria-pressed={selected === theatre}
-                                    onClick={() => setSelected(theatre)}
+                                    onClick={() => chooseTheatre(theatre)}
                                 >
                                     <strong>{theatreName(theatre)}</strong>
                                     {visibleKeys(theatre)
@@ -157,7 +194,7 @@ const AdminBookingReports = () => {
                                     {query ? "No shows match your search." : "No shows to report here yet."}
                                 </p>
                             ) : (
-                                <div className="br-scroll">
+                                <div className="br-scroll" key={selectedId ?? "all"}>
                                     <table>
                                         <thead>
                                             <tr>{columns.map((c) => <th key={c}>{label(c)}</th>)}</tr>
@@ -182,7 +219,7 @@ const AdminBookingReports = () => {
                             )}
                         </section>
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

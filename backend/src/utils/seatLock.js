@@ -1,25 +1,15 @@
-// backend/utils/seatLock.js
-// Temporary seat locks in Redis. A lock = "this seat is being held for a user
-// who is checking out". Redis is only the short-term hold; MySQL stays the
-// source of truth for booked seats.
+
 
 import crypto from "node:crypto";
 import redisClient from "../config/redis.js";
 
-export const SEAT_LOCK_TTL_SECONDS = 300; // 5 minutes
+export const SEAT_LOCK_TTL_SECONDS = 300; 
 
-// {showId} is a hash tag: keeps every key of one show in the same slot
-// if you ever move to Redis Cluster.
 const seatKey = (showId, seatId) => `seat-lock:{${showId}}:${seatId}`;
 const ownerKey = (showId, token) => `seat-lock-owner:{${showId}}:${token}`;
 
-/* ---------------------------------------------------------------------
-   Lua scripts. Redis runs a script as ONE uninterruptible step, so no
-   other client can sneak in between the "check" and the "set".
---------------------------------------------------------------------- */
 
-// KEYS = [seatKey1 ... seatKeyN, ownerKey]   ARGV = [token, ttlSeconds]
-// returns 1 = locked, 0 = at least one seat is held by someone else
+
 const LOCK_SCRIPT = `
 local token = ARGV[1]
 local ttl = tonumber(ARGV[2])
@@ -53,8 +43,7 @@ redis.call('EXPIRE', owner, ttl)
 return 1
 `;
 
-// KEYS = [ownerKey]   ARGV = [token]
-// deletes only seats that still carry THIS token
+
 const RELEASE_SCRIPT = `
 local token = ARGV[1]
 local members = redis.call('SMEMBERS', KEYS[1])
@@ -69,8 +58,7 @@ redis.call('DEL', KEYS[1])
 return released
 `;
 
-// All-or-nothing lock for a list of seats.
-// Returns { locked: true, lockToken, expiresIn } or { locked: false }
+
 export const lockSeats = async ({ showId, seatIds, lockToken }) => {
     const token = lockToken || crypto.randomUUID();
 
@@ -97,7 +85,7 @@ export const lockSeats = async ({ showId, seatIds, lockToken }) => {
     };
 };
 
-// Give the seats back (after booking is saved, or when the user leaves)
+
 export const releaseSeats = async ({ showId, lockToken }) => {
     if (!lockToken) return 0;
 
@@ -107,7 +95,7 @@ export const releaseSeats = async ({ showId, lockToken }) => {
     });
 };
 
-// Use before payment / booking: does this token still own ALL these seats?
+
 export const verifyLock = async ({ showId, seatIds, lockToken }) => {
     if (!lockToken || !seatIds.length) {
         return { valid: false, expiresIn: 0 };
@@ -127,8 +115,6 @@ export const verifyLock = async ({ showId, seatIds, lockToken }) => {
     return { valid: true, expiresIn: Math.max(expiresIn, 0) };
 };
 
-// For the seat map: which of these seats are locked, and by which token?
-// Returns Map(seatId -> token)
 export const getLockedSeats = async ({ showId, seatIds }) => {
     const locked = new Map();
 

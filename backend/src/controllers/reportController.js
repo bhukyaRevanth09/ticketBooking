@@ -1,6 +1,7 @@
 import reportService from "../service/reportService.js";
 import reportRepository from "../respositories/reportRepository.js";
 import asyncHandler from "../middleware/asyncHandler.js";
+import AppError from "../errors/AppError.js";
 
 const send = (res, data) => res.status(200).json({ success: true, data });
 
@@ -16,11 +17,11 @@ export const adminTheatres = asyncHandler(async (req, res) =>
 export const adminShows = asyncHandler(async (req, res) =>
     send(res, await reportService.getShows(req.query, adminTheatreId(req.query))));
 
-
+export const adminBookingAnalytics = asyncHandler(async (req, res) =>
+    send(res, await reportService.getAnalytics()));
 
 // MANAGER: theatre id comes from the logged-in user, never from the request
 export const managerSummary = asyncHandler(async (req, res) => {
-     console.log('revnath ;;;')
     const theatreId = await reportService.getManagerTheatreId(req.user.id);
     send(res, await reportService.getSummary(theatreId));
 });
@@ -29,8 +30,6 @@ export const managerShows = asyncHandler(async (req, res) => {
     const theatreId = await reportService.getManagerTheatreId(req.user.id);
     send(res, await reportService.getShows(req.query, theatreId));
 });
-
-
 
 export const managerShowBookings = asyncHandler(async (req, res) => {
     const theatreId = await reportService.getManagerTheatreId(req.user.id);
